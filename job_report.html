@@ -1,0 +1,1751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naukri Job Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        h1 {
+            font-weight: 600;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stats {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .job-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+        
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .company {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .location {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        
+        .date {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .view-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: 0.2s;
+        }
+        
+        .view-btn:hover {
+            background: var(--accent);
+            color: var(--bg-color);
+        }
+        
+        @media (max-width: 640px) {
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Scraped Jobs Dashboard</h1>
+        <p class="stats">Found 134 jobs in database.</p>
+        
+        <div class="job-grid">
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Python Software Developer</div>
+                    <div class="company">White And Box</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-160526017454" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer@Ahmedabad</div>
+                    <div class="company">Arise Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-150526921033" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">PHP Software Developer - Web Development @Ahmedabad</div>
+                    <div class="company">Arise Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-150526921025" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">PHP Software Developer-Ahmedabad</div>
+                    <div class="company">Arise Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-150526921021" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Cashcraft</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-140526017587" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Embedded Engineer</div>
+                    <div class="company">LevelShift</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-140526016485" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer Intern</div>
+                    <div class="company">Quantum Tech Stack</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-140526000326" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Tele Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-140526000296" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer (Spring Boot & Microservices) - Chennai</div>
+                    <div class="company">Tvm Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-291225017120" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Opening: Full Stack Developer / DevOps / HR - Generalist</div>
+                    <div class="company">Hdsoft Systems</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-130526016895" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Technical support voice /chat process Btech,BCA, Mohali Location</div>
+                    <div class="company">I Way Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-011021000400" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior AI Developer</div>
+                    <div class="company">Vgen Software Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-130526000092" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Associate Software Engineer (Fresher)</div>
+                    <div class="company">Dotch Endeavours</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526038410" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">QA Tester (Automation & Manual Testing)</div>
+                    <div class="company">Paybrook Payments Tech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526037618" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Developer & QA Engineer</div>
+                    <div class="company">Inhyma Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526029029" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">TECS Pvt Ltd</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526025748" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Tele Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526025349" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">QA Testing Intern (Manual & Automation)</div>
+                    <div class="company">JNET </div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526009917" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">SASTI GROUP OF COMPANIES</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-120526006804" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Engineer</div>
+                    <div class="company">Gra Enterprises Chennai</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-110526029942" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fresher Hiring at Vashi Mumbai</div>
+                    <div class="company">Cravita Technologies</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-110526015049" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer Intern</div>
+                    <div class="company">Techelevare</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-110526008951" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Data Analyst / AWS DevOps - Fresher's Walkin</div>
+                    <div class="company">Global Hire</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-110526002909" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Data Analyst</div>
+                    <div class="company"> Golden Management Services</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-100526004324" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">QA Tester / Software Tester</div>
+                    <div class="company">Satguru Overseas</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-060325023368" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Supervisor - ILHBS</div>
+                    <div class="company">Adani Group</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-080526026883" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Supervisor - ILHBS</div>
+                    <div class="company">Adani Group</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-080526026751" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Required Trainees - Artificial Intelligence_WFH Oppurtunity</div>
+                    <div class="company">Miracle Corporate Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-080526011555" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Engineer</div>
+                    <div class="company">Glory Global Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-080526011327" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Tele Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-070526034023" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Embedded Software Developer Intern</div>
+                    <div class="company">Softdel Systems</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:52:15</span>
+                    <a href="https://www.naukri.com/job-listings-070526033149" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer Intern</div>
+                    <div class="company">Amalfi Cloud Solutions Llp</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526018385" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Female Freshers with asp.net MVC or core only</div>
+                    <div class="company">Synergy5m Llp</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526018315" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">White And Box</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526017506" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Physics Teacher</div>
+                    <div class="company">Tutee E-learning</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526014846" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Development</div>
+                    <div class="company">Cognitive Squad PVT LTD</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526010564" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Walk-in || Fullstack Developer</div>
+                    <div class="company">Easha 24x7 Health Care</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526014236" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer</div>
+                    <div class="company">Houston Systems</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526012805" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Developer (JavaScript / TypeScript)</div>
+                    <div class="company">NJ Group</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526012732" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Operations Executive</div>
+                    <div class="company">Intrasoft Technologies Limited</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526012555" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Fortune Info Serve</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526012401" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Customer Support Executive</div>
+                    <div class="company">Professional Digisign</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526012138" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Back End Developer</div>
+                    <div class="company">Hmsquare Solutions Llp</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160526010043" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Inside Sales Associate</div>
+                    <div class="company">Infinity learn</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-060526000059" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer</div>
+                    <div class="company">Tele Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526032586" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Front End Developer</div>
+                    <div class="company">Intelligrow</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526029466" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Ui  Developer</div>
+                    <div class="company">Intelligrow</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526029196" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">Intelligrow</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526028811" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Mobile Application Developer Intern</div>
+                    <div class="company">Next Learn Technologies</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526026242" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer -PHP(Front end Technologies)@Ahmedabad</div>
+                    <div class="company">Arise Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526921035" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Walk-in || Full stack developer  or  Quality Engineer</div>
+                    <div class="company">Ahinjay Enterprises</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526020760" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Mern Stack Developer</div>
+                    <div class="company">Excellence Technologies</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-100326020012" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software-Java Developer</div>
+                    <div class="company">Creative Hands HR</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526013554" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Coding and Robotics Teacher</div>
+                    <div class="company">Infinity learn</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-150526011579" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Lab Assistant (CSE, CSE AI ML)</div>
+                    <div class="company">SR Educational</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-250225005713" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Trainee Engineer Life Sciences AI</div>
+                    <div class="company">Agilisium</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-070526025254" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Tele Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526038278" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Front End Developer</div>
+                    <div class="company">Appmomos</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526037559" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer (Java + Spring Boot)</div>
+                    <div class="company">Appmomos</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526037499" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Team Member - Techno Commercial</div>
+                    <div class="company">Adani Group</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526037055" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior AI Engineer For Testing & Development</div>
+                    <div class="company">Innotechwise Pvt Ltd</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526036401" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">ReactJS Interns Freshers Only</div>
+                    <div class="company">GGS Information Services</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526035065" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Engineer Intern</div>
+                    <div class="company">Fifthnote (A unit of INVERTEDI IT CONSULTANCY Private Limited)</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526933504" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Data Engineer Trainee</div>
+                    <div class="company">NU Technology Inc</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526032685" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Corporate Relations Associate (KAM)</div>
+                    <div class="company">Imarticus</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526032511" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Full Stack Developer</div>
+                    <div class="company">SPM Hr Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526032036" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Apigee Developer</div>
+                    <div class="company">Sidgs Digisol</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526027862" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Human Resource Intern</div>
+                    <div class="company">Werber Global Consulting</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-160426024944" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Relationship Associate - Credit Life</div>
+                    <div class="company">Axis Max Life Insurance</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526026993" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Technology Business System Associate</div>
+                    <div class="company">Wells Fargo</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526925872" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Technology Business System Associate</div>
+                    <div class="company">Wells Fargo</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526925845" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Freelance Trainer - Java Full Stack + DevOps (Remote, offline)</div>
+                    <div class="company">Successr Hr Tech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-151025025126" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Associate Professor</div>
+                    <div class="company">Saraswati Education Society</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526925692" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Assistant Professor</div>
+                    <div class="company">Saraswati Education Society</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526925631" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Application Developer</div>
+                    <div class="company">Hridaya Investors</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526025118" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Mobile App Developer (Flutter/Angular/Ionic)</div>
+                    <div class="company">Smartronic Technical Solution Chennai</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526018917" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Software Developer</div>
+                    <div class="company">Brainwork Technosolutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526017291" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Urgent Opening For IT Recruiter  Gurugram-Sector-49</div>
+                    <div class="company">Avance Consulting Services</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526015779" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Associate Full Stack Engineer</div>
+                    <div class="company">Tredence</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526014480" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Test Engineer</div>
+                    <div class="company">Vinculum Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526014413" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Python AI Trainer and Digital Marketing Trainer</div>
+                    <div class="company">Mousepoint Innovations</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-16 16:45:05</span>
+                    <a href="https://www.naukri.com/job-listings-140526011905" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Banking  Job  For fresher</div>
+                    <div class="company">TekPillar</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:40</span>
+                    <a href="https://www.naukri.com/job-listings-100526005707" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Sales :  Executive/Sr.Executive/Fresher</div>
+                    <div class="company">Prominent Management Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:35</span>
+                    <a href="https://www.naukri.com/job-listings-100526005867" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Walk-in || Wipro || Walk In Interview || Freshers</div>
+                    <div class="company">Wipro</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:30</span>
+                    <a href="https://www.naukri.com/job-listings-080326004187" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Biomedical, Bioinformatics ,Biochemistry freshers Jobs in chennai</div>
+                    <div class="company">AS Medical Coding Tech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:25</span>
+                    <a href="https://www.naukri.com/job-listings-240225010832" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Medical Coding Freshers</div>
+                    <div class="company">AS Medical Coding Tech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:20</span>
+                    <a href="https://www.naukri.com/job-listings-271025025595" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Vacancies For GNM,Nursing,Staff Nurse,BSc Nurse,MSc Nurse Freshers</div>
+                    <div class="company">AS Medical Coding Tech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:15</span>
+                    <a href="https://www.naukri.com/job-listings-300326010869" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">Black Trader</div>
+                    <div class="location">📍 Coimbatore, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/java-developer-at-black-trader-4409910336" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">Virtusa</div>
+                    <div class="location">📍 Andhra Pradesh, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/java-developer-at-virtusa-4388475409" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Java Engineer</div>
+                    <div class="company">DLT Apps</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/junior-java-engineer-at-dlt-apps-4406862224" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">Qurix</div>
+                    <div class="location">📍 Hyderabad, Telangana, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/java-developer-at-qurix-4306132126" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">test-java-dev-1</div>
+                    <div class="company">AMS Services</div>
+                    <div class="location">📍 Hyderabad, Telangana, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/test-java-dev-1-at-ams-services-4405247097" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Trainee</div>
+                    <div class="company">Uffizio</div>
+                    <div class="location">📍 Surat, Gujarat, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/java-trainee-at-uffizio-4393402577" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Java Developer</div>
+                    <div class="company">HTC Global Services</div>
+                    <div class="location">📍 Chennai, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/junior-java-developer-at-htc-global-services-4408410778" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Jr. Full Stack Java Developer</div>
+                    <div class="company">Impact HR & KM Solutions</div>
+                    <div class="location">📍 Pune Division, Maharashtra, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/jr-full-stack-java-developer-at-impact-hr-km-solutions-4411312786" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">BNP Paribas</div>
+                    <div class="location">📍 Chennai, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/java-developer-at-bnp-paribas-4402961532" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Medical Coding Fresher Jobs</div>
+                    <div class="company">Achievers Spot</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://www.naukri.com/job-listings-200426011188" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Developers</div>
+                    <div class="company">AskEVA</div>
+                    <div class="location">📍 Madurai, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/full-stack-developers-at-askeva-4124857023" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Developer</div>
+                    <div class="company">Tranzita</div>
+                    <div class="location">📍 Lucknow, Uttar Pradesh, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/full-stack-developer-at-tranzita-4411996540" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Developer</div>
+                    <div class="company">Humanli.Ai</div>
+                    <div class="location">📍 Jaipur, Rajasthan, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/full-stack-developer-at-humanli-ai-4411339589" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Engineer (0 to 2 Years)</div>
+                    <div class="company">Abstrabit Technologies</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/full-stack-engineer-0-to-2-years-at-abstrabit-technologies-4410570196" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Developer</div>
+                    <div class="company">Wedding Wishlist India</div>
+                    <div class="location">📍 Chennai, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/full-stack-developer-at-wedding-wishlist-india-4306112563" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Backend Developer</div>
+                    <div class="company">Primebook India</div>
+                    <div class="location">📍 Greater Delhi Area</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/backend-developer-at-primebook-india-4412375379" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Backend Developer</div>
+                    <div class="company">BitClass</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/backend-developer-at-bitclass-4306111805" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">SDE 1 (Backend)</div>
+                    <div class="company">Licious</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/sde-1-backend-at-licious-4404739362" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Backend Python Developer</div>
+                    <div class="company">Digitap.ai</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/junior-backend-python-developer-at-digitap-ai-4405723140" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Backend Engineer</div>
+                    <div class="company">Kuku</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/backend-engineer-at-kuku-4376057028" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">SDE-I (Backend)</div>
+                    <div class="company">1% Club</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/sde-i-backend-at-1%25-club-4407333747" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Python Backend Developer</div>
+                    <div class="company">Integers.Ai</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/junior-python-backend-developer-at-integers-ai-4411397154" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Backend Developer</div>
+                    <div class="company">Exeter Premedia Services</div>
+                    <div class="location">📍 Chennai, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:04:10</span>
+                    <a href="https://in.linkedin.com/jobs/view/backend-developer-at-exeter-premedia-services-4306131104" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fresher</div>
+                    <div class="company">MNC Geospatial</div>
+                    <div class="location">📍 Hyderabad, Telangana, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:03:03</span>
+                    <a href="https://in.linkedin.com/jobs/view/fresher-at-mnc-geospatial-4309552544" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Talent Pool- GET/ Fresher</div>
+                    <div class="company">NEC Smart Cities</div>
+                    <div class="location">📍 Pune City, Maharashtra, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:03:03</span>
+                    <a href="https://in.linkedin.com/jobs/view/talent-pool-get-fresher-at-nec-smart-cities-4329260096" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Web developer &#8211; Fresher</div>
+                    <div class="company">BiCSoM</div>
+                    <div class="location">📍 Bengaluru, Karnataka, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:01:04</span>
+                    <a href="https://in.linkedin.com/jobs/view/web-developer-%238211-fresher-at-bicsom-4298723290" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">MERN Full Stack Developer</div>
+                    <div class="company">Acciojob</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:01:03</span>
+                    <a href="https://www.naukri.com/job-listings-060526039782" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Software Developer (Fresher) Internship</div>
+                    <div class="company">Cognic Systems LLC</div>
+                    <div class="location">📍 Jabalpur, Madhya Pradesh, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:01:03</span>
+                    <a href="https://in.linkedin.com/jobs/view/junior-software-developer-fresher-internship-at-cognic-systems-llc-4312279996" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Junior Fullstack AI Engineer (Fresher /Internship/ Entry-Level)</div>
+                    <div class="company">Crownstack</div>
+                    <div class="location">📍 Noida, Uttar Pradesh, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:01:03</span>
+                    <a href="https://in.linkedin.com/jobs/view/junior-fullstack-ai-engineer-fresher-internship-entry-level-at-crownstack-4404510183" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">VLSI Developer / M.tech Fresher Jobs in Chennai</div>
+                    <div class="company">ELK Education Consultants Pvt Ltd</div>
+                    <div class="location">📍 Chennai, Tamil Nadu, India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:01:03</span>
+                    <a href="https://in.linkedin.com/jobs/view/vlsi-developer-m-tech-fresher-jobs-in-chennai-at-elk-education-consultants-pvt-ltd-4315926857" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer, Fresher, Software Engineer (Apply on FindHR App)</div>
+                    <div class="company">Obtenir Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:59</span>
+                    <a href="https://www.naukri.com/job-listings-070526017149" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer</div>
+                    <div class="company">Eduitalent Co.</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:56</span>
+                    <a href="https://www.naukri.com/job-listings-070526029791" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer & sr Java Developer</div>
+                    <div class="company">Prominent Consultant</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:54</span>
+                    <a href="https://www.naukri.com/job-listings-070526018861" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Developer (React + Django + Python)</div>
+                    <div class="company">Morphosisbusiness Services</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:51</span>
+                    <a href="https://www.naukri.com/job-listings-250326016161" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer</div>
+                    <div class="company">Arah Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:46</span>
+                    <a href="https://www.naukri.com/job-listings-080526000118" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">QA, Software Tester, Manual, Automation - Fresher To Experience</div>
+                    <div class="company">EXCELPTP</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:46</span>
+                    <a href="https://www.naukri.com/job-listings-070526025238" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer</div>
+                    <div class="company">Tele Infotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:42</span>
+                    <a href="https://www.naukri.com/job-listings-070526034033" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fresher</div>
+                    <div class="company">Cxo Lanes</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:41</span>
+                    <a href="https://www.naukri.com/job-listings-050326000822" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Hiring Software Engineers - Fresher & Experienced Both</div>
+                    <div class="company">Balasundaram Santosh</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:37</span>
+                    <a href="https://www.naukri.com/job-listings-110323003865" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer</div>
+                    <div class="company">Anusha Bazaar Technologies</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:32</span>
+                    <a href="https://www.naukri.com/job-listings-080526023929" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">QA Automation - Fresher</div>
+                    <div class="company">Sequretek It Solutions</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:28</span>
+                    <a href="https://www.naukri.com/job-listings-080526029868" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Developer</div>
+                    <div class="company">altenindia</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:23</span>
+                    <a href="https://www.naukri.com/job-listings-080526032161" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Ai Ml Engineer (Freshers)</div>
+                    <div class="company">Blubridge</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:18</span>
+                    <a href="https://www.naukri.com/job-listings-031225022756" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Fullstack Developer Intern</div>
+                    <div class="company">Medisage</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:18</span>
+                    <a href="https://www.naukri.com/job-listings-090526004247" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Java Full Stack Developer</div>
+                    <div class="company">Tele Tnfotech</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:10</span>
+                    <a href="https://www.naukri.com/job-listings-090526006797" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Full Stack Software Engineer (Java & React)</div>
+                    <div class="company">Talentrouters</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:06</span>
+                    <a href="https://www.naukri.com/job-listings-090526009001" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="job-title">Female Freshers with asp.net MVC or core only</div>
+                    <div class="company">Synergy5m Llp</div>
+                    <div class="location">📍 India</div>
+                </div>
+                <div class="footer">
+                    <span class="date">📅 2026-05-10 19:00:05</span>
+                    <a href="https://www.naukri.com/job-listings-100526005669" target="_blank" class="view-btn">View Job</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: job-monitor
+    env: python
+    buildCommand: pip install -r requirements.txt && playwright install chromium
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TWILIO_ACCOUNT_SID
+        sync: false          # You'll enter this in Render dashboard
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        value: "whatsapp:+14155238886"    # Twilio sandbox default
+      - key: TWILIO_TO
+        sync: false          # Your number: whatsapp:+91XXXXXXXXXX
+    disk:
+      name: jobsdb
+      mountPath: /data
+      sizeGB: 1
