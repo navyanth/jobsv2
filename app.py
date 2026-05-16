@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 import uvicorn
 from playwright.sync_api import sync_playwright
-from playwright_stealth import Stealth
+from playwright_stealth import stealth_sync
 
 # Import shared modules
 from config import DB_PATH, SETTINGS_PATH
@@ -23,7 +23,7 @@ app = FastAPI()
 def get_naukri_headers():
     print("\n[Browser] Opening naukri.com to capture headers...")
     try:
-        with Stealth().use_sync(sync_playwright()) as p:
+        with sync_playwright() as p:
             browser = p.chromium.launch(
                 headless=True,
                 args=['--no-sandbox', '--disable-setuid-sandbox']
@@ -32,6 +32,7 @@ def get_naukri_headers():
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             )
             page = context.new_page()
+            stealth_sync(page)
             captured_headers = {}
 
             def handle_request(request):
